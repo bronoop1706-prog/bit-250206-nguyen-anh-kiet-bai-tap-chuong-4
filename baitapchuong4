@@ -1,0 +1,88 @@
+Bài 1
+Viết hàm nhận tuple số nguyên và trả về tổng, max, min
+def thong_ke(t):
+    tong = sum(t)
+    lon_nhat = max(t)
+    nho_nhat = min(t)
+    
+    return tong, lon_nhat, nho_nhat
+
+t = tuple(map(int, input("Nhập các số: ").split()))
+
+tong, max_val, min_val = thong_ke(t)
+
+print("Tổng:", tong)
+print("Lớn nhất:", max_val)
+print("Nhỏ nhất:", min_val)
+
+bài 2
+def tinh_diem_tb(ds):
+    tong = sum(ds.values())
+    so_sv = len(ds)
+    return tong / so_sv
+
+
+sinh_vien = {}
+
+n = int(input("Nhập số sinh viên: "))
+
+for i in range(n):
+    ten = input("Nhập tên sinh viên: ")
+    diem = float(input("Nhập điểm: "))
+    sinh_vien[ten] = diem
+
+dtb = tinh_diem_tb(sinh_vien)
+
+print("Điểm trung bình:", dtb)
+
+bài 3 
+data = {}
+
+n = int(input("Nhập số phần tử của dictionary: "))
+
+for i in range(n):
+    key = input("Nhập key: ")
+    value = input("Nhập value: ")
+    data[key] = value
+
+k = input("Nhập key cần kiểm tra: ")
+
+if k in data:
+    print("Key tồn tại trong dictionary")
+else:
+    print("Key không tồn tại trong dictionary")
+
+bài 4
+class Hoa:
+    def __init__(self, ten, mau):
+        self.ten = ten
+        self.mau = mau
+
+
+hoa1 = Hoa("Hoa Hồng", "Đỏ")
+
+print("Tên hoa:", hoa1.ten)
+print("Màu:", hoa1.mau)
+
+bài 5
+
+class Product:
+    def __init__(self, price):
+        self.set_price(price)
+
+    def get_price(self):
+        return self._price
+
+    def set_price(self, price):
+        if price > 0:
+            self._price = price
+        else:
+            print("Giá phải > 0")
+
+    def __str__(self):
+        return f"Price: {self._price}"
+
+
+p = Product(100)
+
+print(p)
